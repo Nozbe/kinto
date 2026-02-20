@@ -1,7 +1,6 @@
 """Main entry point
 """
 import logging
-import pkg_resources
 import tempfile
 
 from cornice import Service as CorniceService
@@ -29,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 # Module version, as defined in PEP-0396.
-__version__ = pkg_resources.get_distribution("kinto").version  # FIXME?
+__version__ = "11.2.1"
 
 DEFAULT_SETTINGS = {
     "backoff": None,
@@ -102,7 +101,9 @@ DEFAULT_SETTINGS = {
     "multiauth.policy.basicauth.use": (
         "kinto.core.authentication." "BasicAuthAuthenticationPolicy"
     ),
-    "multiauth.authorization_policy": ("kinto.core.authorization." "AuthorizationPolicy"),
+    "multiauth.authorization_policy": (
+        "kinto.core.authorization." "AuthorizationPolicy"
+    ),
 }
 
 
@@ -170,7 +171,9 @@ def includeme(config):
 
     # Resource events helpers.
     config.add_request_method(events.get_resource_events, name="get_resource_events")
-    config.add_request_method(events.notify_resource_event, name="notify_resource_event")
+    config.add_request_method(
+        events.notify_resource_event, name="notify_resource_event"
+    )
 
     # Setup cornice.
     config.include("cornice")

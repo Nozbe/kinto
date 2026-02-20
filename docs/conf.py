@@ -12,7 +12,6 @@
 # serve to show the default.
 import datetime
 import os
-import pkg_resources
 import sys
 
 # abspath because this could be __main__, in which case it may not
@@ -74,7 +73,7 @@ copyright = "2015-%s — Mozilla Services" % datetime.datetime.now().year
 #
 # The short X.Y version.
 # The full version, including alpha/beta/rc tags.
-version = pkg_resources.get_distribution("kinto").version
+version = "11.2.1"
 release = ".".join(version.split(".")[:2])
 
 # List of patterns, relative to source directory, that match files and
@@ -178,7 +177,13 @@ latex_elements = {}
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
 latex_documents = [
-    ("index", "Kinto.tex", "Kinto Documentation", "Mozilla Services — Da French Team", "manual")
+    (
+        "index",
+        "Kinto.tex",
+        "Kinto Documentation",
+        "Mozilla Services — Da French Team",
+        "manual",
+    )
 ]
 
 
@@ -186,7 +191,9 @@ latex_documents = [
 
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
-man_pages = [("index", "kinto", "Kinto Documentation", ["Mozilla Services — Da French Team"], 1)]
+man_pages = [
+    ("index", "kinto", "Kinto Documentation", ["Mozilla Services — Da French Team"], 1)
+]
 
 
 # -- Options for Texinfo output -------------------------------------------

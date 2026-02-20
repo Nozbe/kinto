@@ -1,4 +1,3 @@
-import pkg_resources
 import logging
 
 import kinto.core
@@ -11,7 +10,7 @@ from kinto.authorization import RouteFactory
 
 
 # Module version, as defined in PEP-0396.
-__version__ = pkg_resources.get_distribution(__package__).version
+__version__ = "11.2.1"
 
 # Implemented HTTP API Version
 HTTP_API_VERSION = "1.20"
@@ -49,7 +48,9 @@ def main(global_config, config=None, **settings):
     # Force settings prefix.
     config.add_settings({"kinto.settings_prefix": "kinto"})
 
-    kinto.core.initialize(config, version=__version__, default_settings=DEFAULT_SETTINGS)
+    kinto.core.initialize(
+        config, version=__version__, default_settings=DEFAULT_SETTINGS
+    )
 
     settings = config.get_settings()
 
